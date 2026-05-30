@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدعم الفني لخدمات الإنترنت</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Cairo", Arial;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    max-width: 400px;
+    margin: 50px auto;
+    background: white;
+    color: black;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+h1 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+p {
+    font-size: 14px;
+    color: gray;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1ebe5d;
+}
+
+.footer {
+    margin-top: 15px;
+    font-size: 12px;
+    color: gray;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🌐 الدعم الفني لخدمات الإنترنت</h1>
+    <p>املأ البيانات وسيتم التواصل معك فورًا</p>
+
+    <input type="text" id="name" placeholder="الاسم الثلاثي" required>
+    <input type="text" id="location" placeholder="العنوان / المكان" required>
+    <textarea id="problem" placeholder="نوع المشكلة" required></textarea>
+    <input type="text" id="phone" placeholder="رقم للتواصل" required>
+
+    <button onclick="sendRequest()">إرسال الطلب عبر واتساب</button>
+
+    <div class="footer">
+        خدمة دعم فني سريعة ⚡
+    </div>
+</div>
+
+<script>
+function sendRequest() {
+    let name = document.getElementById("name").value;
+    let location = document.getElementById("location").value;
+    let problem = document.getElementById("problem").value;
+    let phone = document.getElementById("phone").value;
+
+    if (!name || !location || !problem || !phone) {
+        alert("من فضلك املا كل البيانات");
+        return;
+    }
+
+    let message = `📌 طلب دعم فني جديد:%0A
+👤 الاسم: ${name}%0A
+📍 المكان: ${location}%0A
+🛠 المشكلة: ${problem}%0A
+📞 رقم العميل: ${phone}`;
+
+    // PLACEHOLDER: Replace with your WhatsApp number (with country code, no +)
+    let yourNumber = "YOUR_WHATSAPP_NUMBER";
+
+    let url = `https://wa.me/${yourNumber}?text=${message}`;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
